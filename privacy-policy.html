@@ -1,161 +1,620 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Privacy Policy – Speed Money Lending</title>
-
-  <meta name="description" content="Privacy Policy for Speed Money Lending." />
-  <link rel="shortcut icon" href="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" type="image/x-icon">
+  <meta name="description" content="Privacy Policy for Speed Money Lending. Learn how we collect, use, and protect your personal information."/>
+  <link rel="shortcut icon" href="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" type="image/x-icon"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@400;600;700;800&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet"/>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css">
   <style>
-    main.all-section { padding-top: 1rem; }
-    .prose { line-height: 1.9; }
-    .prose h2 { margin-top: 1.8rem; margin-bottom: 0.6rem; font-size: 1.125rem; color: #0f1724; font-weight: bold; }
-    .prose p { margin-bottom: 1rem; }
-    .prose ul { margin-bottom: 1rem; padding-left: 1.25rem; }
-    .prose li { margin-bottom: 0.5rem; }
+    /* ── CSS VARIABLES ── */
+    :root {
+      --green: #2d7a3a;
+      --green-l: #3fa050;
+      --green-d: #1c5226;
+      --green-xd: #0f2014;
+      --gold: #c9a84c;
+      --gold-l: #e2c97a;
+      --cream: #faf8f2;
+      --off: #f2ede4;
+      --white: #fff;
+      --dark: #0d0d0d;
+      --dark2: #141414;
+      --gray: #6b6b6b;
+      --glight: #d8d4cc;
+      --gxlight: #ece8e0;
+      --ease: cubic-bezier(.4,0,.2,1);
+      --fD: 'Bebas Neue', Impact, sans-serif;
+      --fS: 'Playfair Display', Georgia, serif;
+      --fL: 'Syne', system-ui, sans-serif;
+      --fB: 'Figtree', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: var(--fB); background: var(--cream); color: var(--dark); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+
+::selection {
+  background: var(--gold, #c9a84c);
+  color: var(--dark, #0d0d0d);
+}
+
+::-moz-selection {
+  background: var(--gold, #c9a84c);
+  color: var(--dark, #0d0d0d);
+}
+
+/* Webkit Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--dark2, #141414);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--green, #2d7a3a);
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-l, #3fa050);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: var(--green-d, #1c5226);
+}
+
+    /* ── NAVBAR ── */
+    #mainHeader { position: fixed; width: 100%; z-index: 100; top: 0; transition: background .3s var(--ease), box-shadow .3s var(--ease); }
+    #mainHeader.scrolled { background: rgba(13,13,13,.96) !important; box-shadow: 0 1px 30px rgba(0,0,0,.4); }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 18px 36px; background: transparent; transition: background .3s; max-width: 1700px; margin: 0 auto; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img { width: 40px; height: 40px; object-fit: contain; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1; }
+    .logo-main { font-family: var(--fD); font-size: 1.1rem; letter-spacing: .06em; color: var(--white); }
+    .logo-sub { font-family: var(--fL); font-size: .55rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-link { text-decoration: none; font-family: var(--fL); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.7); position: relative; transition: color .25s; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width .3s var(--ease); }
+    .nav-link:hover { color: var(--white); }
+    .nav-link:hover::after { width: 100%; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-phone-btn { display: flex; align-items: center; gap: 8px; text-decoration: none; font-family: var(--fS); font-size: .95rem; font-weight: 700; color: rgba(255,255,255,.75); letter-spacing: .04em; transition: color .25s; }
+    .nav-phone-btn:hover { color: var(--gold-l); }
+    .phone-pulse { display: block; width: 7px; height: 7px; background: var(--green-l); border-radius: 50%; position: relative; flex-shrink: 0; }
+    .phone-pulse::after { content: ''; position: absolute; inset: -4px; border: 1.5px solid var(--green-l); border-radius: 50%; animation: pp 1.6s ease infinite; }
+    @keyframes pp { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.2); opacity: 0; } }
+    .nav-cta-btn { display: flex; align-items: center; padding: 9px 20px; background: var(--green); color: var(--white); text-decoration: none; border-radius: 10px; font-family: var(--fL); font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; transition: all .3s var(--ease); }
+    .nav-cta-btn:hover { background: var(--gold); color: var(--dark); }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; width: 32px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 100%; height: 2px; background: var(--white); border-radius: 2px; transition: transform .28s, opacity .2s; transform-origin: center; }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .4s var(--ease); background: var(--dark2); border-top: 1px solid rgba(255,255,255,.06); }
+    .mobile-menu.active { max-height: 380px; }
+    .mobile-menu ul { list-style: none; padding: 12px 24px 24px; }
+    .mobile-menu ul li { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .mobile-menu ul li:last-child { border-bottom: none; }
+    .mobile-menu ul li a { text-decoration: none; font-family: var(--fL); font-size: .8rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.7); transition: color .2s; }
+    .mobile-menu ul li a:hover { color: var(--gold-l); }
+
+    /* ── HERO ── */
+    .pp-hero { position: relative; min-height: clamp(320px, 40vh, 520px); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .pp-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+    .pp-hero-overlay { position: absolute; inset: 0; background: linear-gradient(130deg, rgba(5,15,8,.9) 0%, rgba(15,45,22,.82) 50%, rgba(0,0,0,.75) 100%); }
+    .pp-hero-grain { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); opacity: .6; pointer-events: none; }
+    .pp-hero-content { position: relative; z-index: 10; text-align: center; padding: 120px 24px 60px; max-width: 900px; margin: 0 auto; }
+    .pp-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--fL); font-size: .62rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--gold-l); margin-bottom: 20px; padding: 6px 16px; border: 1px solid rgba(201,168,76,.25); border-radius: 100px; background: rgba(201,168,76,.07); }
+    .pp-eyebrow-dot { width: 6px; height: 6px; background: var(--gold-l); border-radius: 50%; animation: pp 1.8s infinite; }
+    .pp-hero-content h1 { font-family: var(--fD); font-size: clamp(3rem, 7vw, 6rem); letter-spacing: .04em; color: var(--white); line-height: 1; margin-bottom: 16px; }
+    .pp-hero-content h1 em { font-family: var(--fS); font-style: italic; color: var(--gold-l); font-size: .7em; letter-spacing: 0; }
+    .pp-hero-meta { font-family: var(--fB); font-size: .85rem; color: rgba(255,255,255,.55); letter-spacing: .04em; }
+    .pp-hero-meta strong { color: rgba(255,255,255,.75); }
+
+    /* ── MAIN CONTENT AREA ── */
+    .pp-main { max-width: 900px; margin: 0 auto; padding: clamp(40px, 6vw, 80px) clamp(20px, 5vw, 60px); }
+
+    /* 4K / large screens */
+    @media (min-width: 1800px) {
+      .pp-main { max-width: 1100px; }
+    }
+    @media (min-width: 2400px) {
+      .pp-main { max-width: 1300px; }
+    }
+
+    /* Intro badge */
+    .pp-intro-badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--fL); font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--green); margin-bottom: 20px; }
+    .pp-intro-badge::before { content: ''; display: block; width: 24px; height: 1.5px; background: var(--green); }
+    .pp-intro-lead { font-family: var(--fB); font-size: clamp(1rem, 1.5vw, 1.12rem); color: var(--gray); line-height: 1.9; margin-bottom: 48px; padding-bottom: 40px; border-bottom: 1px solid var(--gxlight); }
+    .pp-intro-lead strong { color: var(--dark); }
+
+    /* Table of contents */
+    .pp-toc { background: var(--off); border: 1px solid var(--gxlight); border-radius: 18px; padding: clamp(24px, 3vw, 36px); margin-bottom: 52px; }
+    .pp-toc-title { font-family: var(--fD); font-size: clamp(1.2rem, 2vw, 1.5rem); letter-spacing: .05em; color: var(--dark); margin-bottom: 16px; }
+    .pp-toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 20px; }
+    .pp-toc a { font-family: var(--fB); font-size: clamp(.8rem, 1.2vw, .88rem); color: var(--green-d); text-decoration: none; display: flex; align-items: center; gap: 8px; padding: 5px 0; transition: color .2s; line-height: 1.4; }
+    .pp-toc a::before { content: '→'; color: var(--gold); font-size: .75rem; flex-shrink: 0; }
+    .pp-toc a:hover { color: var(--green-l); }
+
+    /* Sections */
+    .pp-section { margin-bottom: 48px; scroll-margin-top: 100px; }
+    .pp-section-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+    .pp-section-num { font-family: var(--fD); font-size: clamp(2rem, 3vw, 2.8rem); letter-spacing: .04em; color: var(--glight); line-height: 1; flex-shrink: 0; }
+    .pp-section-title { font-family: var(--fD); font-size: clamp(1.3rem, 2.2vw, 1.8rem); letter-spacing: .04em; color: var(--dark); line-height: 1.1; padding-top: 4px; }
+    .pp-section-body { padding-left: 0; }
+    .pp-section-body p { font-family: var(--fB); font-size: clamp(.9rem, 1.3vw, 1rem); color: var(--gray); line-height: 1.9; margin-bottom: 14px; }
+    .pp-section-body p:last-child { margin-bottom: 0; }
+    .pp-section-body strong { color: var(--dark); font-weight: 600; }
+    .pp-section-body a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; transition: color .2s; word-break: break-word; }
+    .pp-section-body a:hover { color: var(--green-l); }
+    .pp-section-body ul { margin: 12px 0 16px 0; display: flex; flex-direction: column; gap: 8px; }
+    .pp-section-body ul li { font-family: var(--fB); font-size: clamp(.88rem, 1.2vw, .97rem); color: var(--gray); line-height: 1.75; padding-left: 20px; position: relative; }
+    .pp-section-body ul li::before { content: ''; position: absolute; left: 0; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .pp-section-divider { height: 1px; background: var(--gxlight); margin-bottom: 48px; }
+
+    /* Highlight box */
+    .pp-highlight { background: linear-gradient(135deg, var(--green-xd), var(--green-d)); border-radius: 14px; padding: clamp(20px, 3vw, 32px); margin: 20px 0; }
+    .pp-highlight p { color: rgba(255,255,255,.8) !important; font-size: clamp(.88rem, 1.2vw, .97rem) !important; }
+    .pp-highlight strong { color: var(--gold-l) !important; }
+
+    /* Last updated badge */
+    .pp-updated { display: inline-flex; align-items: center; gap: 10px; font-family: var(--fL); font-size: .7rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); padding: 8px 16px; background: var(--off); border: 1px solid var(--gxlight); border-radius: 100px; margin-bottom: 32px; }
+    .pp-updated-dot { width: 6px; height: 6px; background: var(--green-l); border-radius: 50%; }
+
+    /* CTA strip */
+    .pp-cta-strip { background: linear-gradient(135deg, var(--green-d), var(--green)); border-radius: 18px; padding: clamp(28px, 4vw, 48px); text-align: center; margin: 52px 0; }
+    .pp-cta-strip h3 { font-family: var(--fD); font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: .04em; color: var(--white); margin-bottom: 10px; }
+    .pp-cta-strip p { font-family: var(--fB); font-size: clamp(.88rem, 1.2vw, .97rem); color: rgba(255,255,255,.7); margin-bottom: 24px; }
+    .pp-cta-strip a { display: inline-flex; align-items: center; gap: 8px; padding: 14px 32px; background: var(--gold); color: var(--dark); border-radius: 10px; font-family: var(--fL); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; transition: all .3s var(--ease); }
+    .pp-cta-strip a:hover { background: var(--white); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); color: rgba(255,255,255,.55); padding: 72px 36px 0; position: relative; overflow: hidden; }
+    .footer-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+    .footer-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 60px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.07); margin-bottom: 32px; }
+    .footer-logo-link { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-bottom: 16px; }
+    .footer-logo-link img { width: 40px; opacity: .9; }
+    .footer-logo-link span { font-family: var(--fD); font-size: 1.2rem; letter-spacing: .04em; color: var(--white); }
+    .footer-brand p { font-size: .84rem; line-height: 1.75; color: rgba(255,255,255,.4); max-width: 280px; margin-bottom: 24px; }
+    .footer-social { display: flex; gap: 10px; }
+    .fsoc { width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; text-decoration: none; color: rgba(255,255,255,.45); transition: all .25s; }
+    .fsoc svg { width: 16px; height: 16px; }
+    .fsoc:hover { background: var(--green); border-color: var(--green); color: var(--white); }
+    .footer-col h4 { font-family: var(--fL); font-size: .62rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 20px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col ul li a { text-decoration: none; font-size: .85rem; color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--gold-l); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: .73rem; color: rgba(255,255,255,.25); flex-wrap: wrap; gap: 8px; padding-bottom: 32px; }
+    .footer-wordmark { position: absolute; bottom: -30px; right: -20px; font-family: var(--fD); font-size: clamp(8rem, 18vw, 18rem); color: rgba(255,255,255,.025); line-height: 1; pointer-events: none; letter-spacing: .04em; z-index: 1; user-select: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+    @media (max-width: 768px) {
+      .nav-container { padding: 14px 20px; }
+      .nav-links, .nav-right { display: none; }
+      .hamburger { display: flex; }
+      .pp-hero-content { padding: 100px 20px 48px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: auto; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      footer { padding: 52px 20px 0; }
+    }
+    @media (max-width: 480px) {
+      .pp-toc-grid { grid-template-columns: 1fr; }
+      .pp-section-header { flex-direction: column; gap: 4px; }
+      .pp-section-num { font-size: 2rem; }
+    }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
   </style>
 </head>
+<body>
 
-<body class="bg-[#f7f4ef] text-gray-800">
-  <!-- NAVBAR -->
-  <header class="fixed w-full bg-[#f7f4ef]/90 backdrop-blur z-50 border-b border-gray-300">
-    <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <div class="flex items-center gap-2">
-        <div class="w-12 flex items-center justify-center vintage font-bold">
-          <a href="index.html">
-            <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" alt="company-logo" />
-          </a>
-        </div>
-        <a href="index.html" class="vintage text-md font-semibold text-[#48a854]">Speed Money Lending</a>
+<!-- ═══ NAVBAR ═══ -->
+<header id="mainHeader">
+  <nav class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" alt="Speed Money Lending Logo" width="40" height="40"/>
+      <div class="logo-text">
+        <span class="logo-main">Speed Money</span>
+        <span class="logo-sub">Lending</span>
       </div>
-      <div class="items-center gap-8">
-  <a href="tel:+15551234567" class="flex items-center gap-2 vintage-phone hover:text-[#b59b6e] transition">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 stroke-current" viewBox="0 0 64 64" fill="none" stroke-width="2">
-              <path d="M44 4c4 0 8 4 8 8l0.5 8c0 4-4 8-8 8s-8-4-8-8V12c0-4 4-8 8-8zM20 4c4 0 8 4 8 8v8c0 4-4 8-8 8s-8-4-8-8L12 12c0-4 4-8 8-8z" />
-              <circle cx="32" cy="44" r="16" />
-              <circle cx="32" cy="44" r="4" fill="currentColor" />
-              <path d="M32 28v-6M42 32h6M32 54v6M22 32h-6M41.3 22.7l4.2-4.2M46.8 41.3l4.2 4.2M22.7 41.3l-4.2 4.2M17.2 22.7l-4.2-4.2" />
-            </svg>
-            <span class="font-serif text-sm tracking-widest">(555) 123‑4567</span>
-          </a>
-      </div>
-  </header>
-
-  <!-- HERO (Privacy) -->
-  <section class="hero-section relative min-h-[80vh] flex items-center py-24 md:py-24">
-    <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521996/steptodown.com392865_n7sefx.jpg" alt="hero-image" class="absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-black/60"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-6 text-white text-center">
-      <h1 class="vintage text-3xl md:text-4xl font-extrabold mb-2">Privacy Policy</h1>
-      <p class="mt-4 text-sm md:text-base text-gray-200 font-semibold">Speed Money Lending</p>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#about" class="nav-link">About</a></li>
+      <li><a href="index.html#process" class="nav-link">Process</a></li>
+      <li><a href="index.html#investments" class="nav-link">Investments</a></li>
+      <li><a href="index.html#stats" class="nav-link">Results</a></li>
+      <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tel:+15551234567" class="nav-phone-btn">
+        <span class="phone-pulse"></span>
+        (555) 123‑4567
+      </a>
+      <a href="index.html#contact" class="nav-cta-btn">Get Funded</a>
     </div>
-  </section>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#process">Process</a></li>
+      <li><a href="index.html#investments">Investments</a></li>
+      <li><a href="index.html#stats">Results</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+      <li><a href="index.html#contact">Get Funded</a></li>
+    </ul>
+  </div>
+</header>
 
-  <!-- MAIN CONTENT -->
-  <main class="all-section max-w-4xl mx-auto px-6 py-12 pt-8 md:pt-12">
-    <p><strong>Last Updated:</strong> <span style="font-weight:500;">October 10, 2025</span></p>
-    <div class="prose max-w-none text-gray-700 mt-6">
-      <p>
-        This privacy policy has been compiled to better serve those who are concerned with how their <strong>‘Personally Identifiable Information’ (PII)</strong> is being used online. PII, as described in US privacy law and information security, is information that can be used on its own or with other information to identify, contact, or locate a single person, or to identify an individual in context. Please read our privacy policy carefully to get a clear understanding of how we collect, use, protect or otherwise handle your Personally Identifiable Information in accordance with our website.
-      </p>
+<!-- ═══ HERO ═══ -->
+<div class="pp-hero">
+  <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521996/steptodown.com392865_n7sefx.jpg" alt="Real estate background" class="bg" loading="eager"/>
+  <div class="pp-hero-overlay"></div>
+  <div class="pp-hero-grain"></div>
+  <div class="pp-hero-content">
+    <div class="pp-eyebrow">
+      <span class="pp-eyebrow-dot"></span>
+      Legal &amp; Compliance
+    </div>
+    <h1>Privacy <em>Policy.</em></h1>
+    <p class="pp-hero-meta"><strong>Speed Money Lending</strong> &nbsp;·&nbsp; Last Updated: October 10, 2025</p>
+  </div>
+</div>
 
-      <h2>1. What personal information do we collect from the people that visit our blog, website or app?</h2>
-      <p>When ordering or registering on our site, as appropriate, you may be asked to enter your name, email address, mailing address, phone number or other details to help you with your experience.</p>
+<!-- ═══ MAIN CONTENT ═══ -->
+<main class="pp-main">
 
-      <h2>2. When Do We Collect Information?</h2>
-      <p>We collect information from you when you register on our site, fill out a form, use live chat, or enter information on our site. Provide us with feedback on our products or services.</p>
+  <div class="reveal">
+    <div class="pp-updated">
+      <span class="pp-updated-dot"></span>
+      Last Updated: October 10, 2025
+    </div>
+  </div>
 
-      <h2>3. How Do We Use Your Information?</h2>
+  <div class="reveal">
+    <div class="pp-intro-badge">Privacy Policy</div>
+    <p class="pp-intro-lead">
+      This Privacy Policy has been compiled to better serve those who are concerned with how their <strong>Personally Identifiable Information (PII)</strong> is being used online. PII, as described in US privacy law and information security, is information that can be used on its own or with other information to identify, contact, or locate a single person, or to identify an individual in context. Please read our privacy policy carefully to get a clear understanding of how we collect, use, protect, or otherwise handle your Personally Identifiable Information in accordance with our website.
+    </p>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="pp-toc reveal">
+    <div class="pp-toc-title">Table of Contents</div>
+    <div class="pp-toc-grid">
+      <a href="#section-1">1. Information We Collect</a>
+      <a href="#section-2">2. When We Collect Information</a>
+      <a href="#section-3">3. How We Use Your Information</a>
+      <a href="#section-4">4. How We Protect Your Information</a>
+      <a href="#section-5">5. Malware Scanning</a>
+      <a href="#section-6">6. Cookies</a>
+      <a href="#section-7">7. Third-Party Disclosure</a>
+      <a href="#section-8">8. Third-Party Links</a>
+      <a href="#section-9">9. Google Advertising</a>
+      <a href="#section-10">10. Opting Out</a>
+      <a href="#section-11">11. California Online Privacy (CalOPPA)</a>
+      <a href="#section-12">12. CalOPPA Agreements</a>
+      <a href="#section-13">13. Do Not Track Signals</a>
+      <a href="#section-14">14. Third-Party Behavioral Tracking</a>
+      <a href="#section-15">15. COPPA</a>
+      <a href="#section-16">16. Fair Information Practices</a>
+      <a href="#section-17">17. Data Breach Response</a>
+      <a href="#section-18">18. CAN-SPAM Act</a>
+      <a href="#section-19">19. Email Collection</a>
+      <a href="#section-20">20. CAN-SPAM Compliance</a>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="pp-section reveal" id="section-1">
+    <div class="pp-section-header">
+      <span class="pp-section-num">01</span>
+      <h2 class="pp-section-title">What Personal Information Do We Collect?</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>When ordering or registering on our site, as appropriate, you may be asked to enter your name, email address, mailing address, phone number, or other details to help you with your experience.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
+
+  <!-- SECTION 2 -->
+  <div class="pp-section reveal" id="section-2">
+    <div class="pp-section-header">
+      <span class="pp-section-num">02</span>
+      <h2 class="pp-section-title">When Do We Collect Information?</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>We collect information from you when you register on our site, fill out a form, use live chat, or enter information on our site. We also collect information when you provide us with feedback on our products or services.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
+
+  <!-- SECTION 3 -->
+  <div class="pp-section reveal" id="section-3">
+    <div class="pp-section-header">
+      <span class="pp-section-num">03</span>
+      <h2 class="pp-section-title">How Do We Use Your Information?</h2>
+    </div>
+    <div class="pp-section-body">
       <p>We may use the information we collect from you when you register, make a purchase, sign up for our newsletter, respond to a survey or marketing communication, surf the website, or use certain other site features in the following ways:</p>
       <ul>
         <li>To personalize your experience and deliver content and product offerings you are most interested in.</li>
         <li>To improve our website in order to better serve you.</li>
         <li>To respond to customer service requests.</li>
-        <li>To administer a contest, promotion, survey or other site feature.</li>
+        <li>To administer a contest, promotion, survey, or other site feature.</li>
         <li>To quickly process your transactions.</li>
         <li>To ask for ratings and reviews of services or products.</li>
-        <li>To follow up after correspondence (live chat, email or phone inquiries).</li>
+        <li>To follow up after correspondence (live chat, email, or phone inquiries).</li>
         <li>To send marketing materials and product information through calls, emails, and text messages.</li>
       </ul>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>4. How Do We Protect Your Information?</h2>
+  <!-- SECTION 4 -->
+  <div class="pp-section reveal" id="section-4">
+    <div class="pp-section-header">
+      <span class="pp-section-num">04</span>
+      <h2 class="pp-section-title">How Do We Protect Your Information?</h2>
+    </div>
+    <div class="pp-section-body">
+      <div class="pp-highlight">
+        <p><strong>Your security is our priority.</strong> All sensitive information you supply is encrypted via Secure Socket Layer (SSL) technology and stored behind secured networks accessible only to authorized personnel.</p>
+      </div>
       <ul>
         <li>We do not use vulnerability scanning and/or scanning to PCI standards.</li>
         <li>We only provide articles and information. We never ask for credit card numbers.</li>
       </ul>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>5. We use regular Malware Scanning.</h2>
+  <!-- SECTION 5 -->
+  <div class="pp-section reveal" id="section-5">
+    <div class="pp-section-header">
+      <span class="pp-section-num">05</span>
+      <h2 class="pp-section-title">Malware Scanning</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>We use regular Malware Scanning to protect our website and your information.</p>
       <ul>
-        <li>Your personal information is contained behind secured networks and is only accessible by a limited number of persons who have special access rights to such systems, and are required to keep the information confidential. In addition, all sensitive/credit information you supply is encrypted via Secure Socket Layer (SSL) technology.</li>
+        <li>Your personal information is contained behind secured networks and is only accessible by a limited number of persons who have special access rights to such systems, and are required to keep the information confidential.</li>
+        <li>All sensitive/credit information you supply is encrypted via Secure Socket Layer (SSL) technology.</li>
         <li>We implement a variety of security measures when a user enters, submits, or accesses their information to maintain the safety of your personal information.</li>
         <li>For your convenience we may store your credit card information kept for more than 60 days in order to expedite future orders, and to automate the billing process.</li>
       </ul>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>6. Do We Use Cookies?</h2>
-      <p>Yes. Cookies are small files that a site or its service provider transfers to your computer’s hard drive through your Web browser (if you allow) that enables the site’s or service provider’s systems to recognize your browser and capture and remember certain information. For instance, we use cookies to help us remember and process the items in your shopping cart. They are also used to help us understand your preferences based on previous or current site activity, which enables us to provide you with improved services. We also use cookies to help us compile aggregate data about site traffic and site interaction so that we can offer better site experiences and tools in the future.</p>
-
-      <strong>We use cookies to:</strong>
+  <!-- SECTION 6 -->
+  <div class="pp-section reveal" id="section-6">
+    <div class="pp-section-header">
+      <span class="pp-section-num">06</span>
+      <h2 class="pp-section-title">Do We Use Cookies?</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>Yes. Cookies are small files that a site or its service provider transfers to your computer's hard drive through your Web browser (if you allow) that enables the site's or service provider's systems to recognize your browser and capture and remember certain information. For instance, we use cookies to help us remember and process the items in your shopping cart. They are also used to help us understand your preferences based on previous or current site activity, which enables us to provide you with improved services. We also use cookies to help us compile aggregate data about site traffic and site interaction so that we can offer better site experiences and tools in the future.</p>
+      <p><strong>We use cookies to:</strong></p>
       <ul>
         <li>Understand and save user preferences for future visits.</li>
         <li>Keep track of advertisements.</li>
-        <li>Compile aggregate data about site traffic and interactions.</li>
+        <li>Compile aggregate data about site traffic and site interactions so we can offer better site experiences and tools in the future.</li>
       </ul>
-
       <p>You can choose to have your computer warn you each time a cookie is being sent, or you can choose to turn off all cookies via your browser settings. If you turn cookies off, some features of the site may not function properly.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>7. Third-Party Disclosure</h2>
-      <p>We do not sell, trade, or otherwise transfer to outside parties your Personally Identifiable Information unless we provide users with advance notice. This does not include website hosting partners and other parties who assist us in operating our website, conducting our business, or serving our users, so long as those parties agree to keep this information confidential. We may also release information when it’s appropriate to comply with the law, enforce our site policies, or protect ours or others’ rights, property or safety.</p>
+  <!-- SECTION 7 -->
+  <div class="pp-section reveal" id="section-7">
+    <div class="pp-section-header">
+      <span class="pp-section-num">07</span>
+      <h2 class="pp-section-title">Third-Party Disclosure</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>We do not sell, trade, or otherwise transfer to outside parties your Personally Identifiable Information unless we provide users with advance notice. This does not include website hosting partners and other parties who assist us in operating our website, conducting our business, or serving our users, so long as those parties agree to keep this information confidential. We may also release information when it's appropriate to comply with the law, enforce our site policies, or protect ours or others' rights, property, or safety.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>8. Third-Party Links</h2>
-      <p>Occasionally, at our discretion, we may include or offer third-party products or services on our website. These third-party sites have separate and independent privacy policies. We therefore have no responsibility or liability for the content and activities of these linked sites.</p>
+  <!-- SECTION 8 -->
+  <div class="pp-section reveal" id="section-8">
+    <div class="pp-section-header">
+      <span class="pp-section-num">08</span>
+      <h2 class="pp-section-title">Third-Party Links</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>Occasionally, at our discretion, we may include or offer third-party products or services on our website. These third-party sites have separate and independent privacy policies. We therefore have no responsibility or liability for the content and activities of these linked sites. Nonetheless, we seek to protect the integrity of our site and welcome any feedback about these sites.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>9. Google Advertising</h2>
-      <p>Google’s advertising requirements can be summed up by Google’s Advertising Principles. They are put in place to provide a positive experience for users. <a href="https://support.google.com/adwordspolicy/answer/1316548?hl=en" target="_blank">adwordspolicy</a>.</p>
+  <!-- SECTION 9 -->
+  <div class="pp-section reveal" id="section-9">
+    <div class="pp-section-header">
+      <span class="pp-section-num">09</span>
+      <h2 class="pp-section-title">Google Advertising</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>Google's advertising requirements can be summed up by <a href="https://support.google.com/adwordspolicy/answer/1316548?hl=en" target="_blank" rel="noopener noreferrer">Google's Advertising Principles</a>. They are put in place to provide a positive experience for users.</p>
       <p><strong>We use Google AdSense Advertising on our website.</strong></p>
-      <p>Google, as a third-party vendor, uses cookies to serve ads on our site. Users may opt-out of ad personalization via Google's ad settings.</p>
+      <p>Google, as a third-party vendor, uses cookies to serve ads on our site. Google's use of the DART cookie enables it to serve ads to our users based on previous visits to our site and other sites on the Internet. Users may opt-out of the use of the DART cookie by visiting the Google Ad and Content Network privacy policy.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>10. Opting out:</h2>
-      <p>Users can set preferences for how Google advertises to you using the Google Ad Settings page or opt out via the Network Advertising Initiative.</p>
+  <!-- SECTION 10 -->
+  <div class="pp-section reveal" id="section-10">
+    <div class="pp-section-header">
+      <span class="pp-section-num">10</span>
+      <h2 class="pp-section-title">Opting Out</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>Users can set preferences for how Google advertises to you by using the Google Ad Settings page. Alternatively, you can opt out by visiting the Network Advertising Initiative opt-out page or by using the Google Analytics Opt-Out Browser add-on.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>11. California Online Privacy Protection Act (CalOPPA)</h2>
-      <p>CalOPPA requires commercial websites to post a privacy policy. See more at: <a href="http://consumercal.org/california-online-privacy-protection-act-caloppa/#sthash.0FdRbT51.dpuf" target="_blank">http://consumercal.org/california-online-privacy-protection-act-caloppa/#sthash.0FdRbT51.dpuf</a></p>
+  <!-- SECTION 11 -->
+  <div class="pp-section reveal" id="section-11">
+    <div class="pp-section-header">
+      <span class="pp-section-num">11</span>
+      <h2 class="pp-section-title">California Online Privacy Protection Act (CalOPPA)</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>CalOPPA is the first state law in the nation to require commercial websites and online services to post a privacy policy. The law's reach stretches well beyond California to require any person or company in the United States (and conceivably the world) that operates websites collecting Personally Identifiable Information from California consumers to post a conspicuous privacy policy on its website stating exactly the information being collected and those individuals or companies with whom it is being shared.</p>
+      <p>See more at: <a href="http://consumercal.org/california-online-privacy-protection-act-caloppa/" target="_blank" rel="noopener noreferrer">California Online Privacy Protection Act</a></p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>12. According to CalOPPA, we agree to the following:</h2>
-      <p>Users can visit our site anonymously. Our Privacy Policy link includes the word ‘Privacy’ and can easily be found on the site.</p>
-
-      <h2>13. How does our site handle Do Not Track signals?</h2>
-      <p>We honor Do Not Track signals and do not plant cookies or use advertising when a DNT browser mechanism is in place.</p>
-
-      <h2>14. Does our site allow third-party behavioral tracking?</h2>
-      <p>It’s important to note that we allow third-party behavioral tracking.</p>
-
-      <h2>15. COPPA (Children Online Privacy Protection Act):</h2>
-      <p>We do not specifically market to children under 13 years old.</p>
-
-      <h2>16. Fair Information Practices:</h2>
-      <p>The Fair Information Practices Principles form the backbone of privacy law in the United States.</p>
-
-      <h2>17. Data Breach Response</h2>
-      <p>Within 7 business days we will notify users via in-site notification if a data breach occurs.</p>
-
-      <h2>18. CAN SPAM Act</h2>
-      <p>We comply with the CAN-SPAM Act and provide unsubscribe mechanisms in our emails.</p>
-
-      <h2>19. We collect your email address in order to:</h2>
+  <!-- SECTION 12 -->
+  <div class="pp-section reveal" id="section-12">
+    <div class="pp-section-header">
+      <span class="pp-section-num">12</span>
+      <h2 class="pp-section-title">According to CalOPPA, We Agree to the Following</h2>
+    </div>
+    <div class="pp-section-body">
       <ul>
-        <li>Send information, respond to inquiries, and other requests or questions.</li>
+        <li>Users can visit our site anonymously.</li>
+        <li>Once this privacy policy is created, we will add a link to it on our home page or as a minimum, on the first significant page after entering our website.</li>
+        <li>Our Privacy Policy link includes the word 'Privacy' and can easily be found on the page specified above.</li>
+        <li>You will be notified of any Privacy Policy changes on our Privacy Policy page.</li>
+        <li>You can change your personal information by emailing us.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
+
+  <!-- SECTION 13 -->
+  <div class="pp-section reveal" id="section-13">
+    <div class="pp-section-header">
+      <span class="pp-section-num">13</span>
+      <h2 class="pp-section-title">How Does Our Site Handle Do Not Track Signals?</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>We honor Do Not Track signals and do not plant cookies or use advertising when a DNT (Do Not Track) browser mechanism is in place.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
+
+  <!-- SECTION 14 -->
+  <div class="pp-section reveal" id="section-14">
+    <div class="pp-section-header">
+      <span class="pp-section-num">14</span>
+      <h2 class="pp-section-title">Does Our Site Allow Third-Party Behavioral Tracking?</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>It's important to note that we allow third-party behavioral tracking on our website in order to improve our services and provide relevant content to our users.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
+
+  <!-- SECTION 15 -->
+  <div class="pp-section reveal" id="section-15">
+    <div class="pp-section-header">
+      <span class="pp-section-num">15</span>
+      <h2 class="pp-section-title">COPPA (Children Online Privacy Protection Act)</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>When it comes to the collection of personal information from children under the age of 13 years old, the Children's Online Privacy Protection Act (COPPA) puts parents in control. The Federal Trade Commission, United States' consumer protection agency, enforces the COPPA Rule, which spells out what operators of websites and online services must do to protect children's privacy and safety online.</p>
+      <p><strong>We do not specifically market to children under 13 years old.</strong></p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
+
+  <!-- SECTION 16 -->
+  <div class="pp-section reveal" id="section-16">
+    <div class="pp-section-header">
+      <span class="pp-section-num">16</span>
+      <h2 class="pp-section-title">Fair Information Practices</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>The Fair Information Practices Principles form the backbone of privacy law in the United States and the concepts they include have played a significant role in the development of data protection laws around the globe. Understanding the Fair Information Practice Principles and how they should be implemented is critical to comply with the various privacy laws that protect personal information.</p>
+      <p><strong>In order to be in line with Fair Information Practices we will take the following responsive action, should a data breach occur:</strong></p>
+      <ul>
+        <li>We will notify you via email within 7 business days.</li>
+        <li>We will notify the users via in-site notification within 7 business days.</li>
+      </ul>
+      <p>We also agree to the Individual Redress Principle which requires that individuals have the right to legally pursue enforceable rights against data collectors and processors who fail to adhere to the law. This principle requires not only that individuals have enforceable rights against data users, but also that individuals have recourse to courts or government agencies to investigate and/or prosecute non-compliance by data processors.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
+
+  <!-- SECTION 17 -->
+  <div class="pp-section reveal" id="section-17">
+    <div class="pp-section-header">
+      <span class="pp-section-num">17</span>
+      <h2 class="pp-section-title">Data Breach Response</h2>
+    </div>
+    <div class="pp-section-body">
+      <div class="pp-highlight">
+        <p><strong>Our Commitment:</strong> Within 7 business days we will notify users via in-site notification if a data breach occurs that may affect their personal information.</p>
+      </div>
+      <p>We take data security seriously and will act promptly to protect your information and keep you informed in the event of any security incident.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
+
+  <!-- SECTION 18 -->
+  <div class="pp-section reveal" id="section-18">
+    <div class="pp-section-header">
+      <span class="pp-section-num">18</span>
+      <h2 class="pp-section-title">CAN-SPAM Act</h2>
+    </div>
+    <div class="pp-section-body">
+      <p>The CAN-SPAM Act is a law that sets the rules for commercial email, establishes requirements for commercial messages, gives recipients the right to have emails stopped from being sent to them, and spells out tough penalties for violations.</p>
+      <p>We collect your email address in order to comply with this Act. We will provide unsubscribe mechanisms in all our marketing emails.</p>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
+
+  <!-- SECTION 19 -->
+  <div class="pp-section reveal" id="section-19">
+    <div class="pp-section-header">
+      <span class="pp-section-num">19</span>
+      <h2 class="pp-section-title">We Collect Your Email Address In Order To</h2>
+    </div>
+    <div class="pp-section-body">
+      <ul>
+        <li>Send information, respond to inquiries, and/or other requests or questions.</li>
         <li>Send you additional information related to your product and/or service.</li>
         <li>Market to our mailing list or continue to send emails to our clients after the original transaction has occurred.</li>
       </ul>
+    </div>
+  </div>
+  <div class="pp-section-divider"></div>
 
-      <h2>20. To be in accordance with CANSPAM, we agree to the following:</h2>
+  <!-- SECTION 20 -->
+  <div class="pp-section reveal" id="section-20">
+    <div class="pp-section-header">
+      <span class="pp-section-num">20</span>
+      <h2 class="pp-section-title">To Be in Accordance with CAN-SPAM, We Agree to the Following</h2>
+    </div>
+    <div class="pp-section-body">
       <ul>
         <li>Not use false or misleading subjects or email addresses.</li>
         <li>Identify the message as an advertisement in some reasonable way.</li>
@@ -164,27 +623,136 @@
         <li>Honor opt-out/unsubscribe requests quickly.</li>
         <li>Allow users to unsubscribe by using the link at the bottom of each email.</li>
       </ul>
+      <p style="margin-top:16px;"><strong>If at any time you would like to unsubscribe from receiving future emails,</strong> you can email us at <a href="https://mail.google.com/mail/?view=cm&to=contact@speedmoneylending.com" target="_blank">contact@speedmoneylending.com</a> and we will promptly remove you from all correspondence.</p>
     </div>
-  </main>
+  </div>
 
-  <!-- FOOTER -->
-  <footer class="bg-[#f7f4ef] text-gray-700 py-12">
-    <div class="max-w-3xl mx-auto px-6 text-center">
-      <a href="index.html" class="inline-block mb-4">
-        <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" alt="Speed Money Lending Logo" class="h-16 mx-auto mb-2">
-        <span class="font-bold text-xl text-[#48a854]">Speed Money Lending</span>
-      </a>
-      <p class="text-gray-700 mb-6 leading-relaxed">Fast, flexible private capital for real estate investors across the Southeast.</p>
-      <div class="w-24 mx-auto my-6 border-t border-gray-300 opacity-60"></div>
-      <div class="flex items-center justify-center space-x-4 text-sm">
-        <p class="text-gray-700">© <span id="currentYear">2025</span> Speed Money Lending</p>
-        <span class="text-gray-400">•</span>
-        <a href="privacy-policy.html" class="text-gray-700 hover:text-[#48a854] transition">Privacy Policy</a>
+  <!-- CTA STRIP -->
+  <div class="pp-cta-strip reveal">
+    <h3>Questions About This Policy?</h3>
+    <p>Our team is here to help. Reach out directly and we'll respond within 24 hours.</p>
+    <a href="https://mail.google.com/mail/?view=cm&to=contact@speedmoneylending.com" target="_blank">Contact Us →</a>
+  </div>
+
+</main>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo-link">
+          <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" alt="Speed Money Lending" width="44" loading="lazy"/>
+          <span>Speed Money Lending</span>
+        </a>
+        <p>Fast, flexible private capital for real estate investors across all 50 states.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+          <a href="#" aria-label="Facebook" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="index.html#about">About Us</a></li>
+          <li><a href="index.html#process">Our Process</a></li>
+          <li><a href="index.html#investments">Investments</a></li>
+          <li><a href="index.html#stats">Results</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li><a href="tel:+15551234567">(555) 123‑4567</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&to=contact@speedmoneylending.com" target="_blank">contact@speedmoneylending.com</a></li>
+          <li><a href="index.html#contact">Submit Inquiry</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
       </div>
     </div>
-  </footer>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Speed Money Lending. All rights reserved.</span>
+      <span>Private Capital · Real Estate Lending · All 50 States</span>
+    </div>
+  </div>
+  <div class="footer-wordmark" aria-hidden="true">SPEED</div>
+</footer>
 
-  <script src="script.js"></script>
+<script>
+// ── CUSTOM CURSOR ──
+(function(){
+  const c = document.getElementById('cursor');
+  const f = document.getElementById('cursorFollower');
+  if(!c || !f || window.matchMedia('(hover:none)').matches) return;
+  let mx=0, my=0, fx=0, fy=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+  function loop(){
+    c.style.left=mx+'px'; c.style.top=my+'px';
+    fx+=(mx-fx)*0.14; fy+=(my-fy)*0.14;
+    f.style.left=fx+'px'; f.style.top=fy+'px';
+    requestAnimationFrame(loop);
+  }
+  loop();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ c.style.transform='translate(-50%,-50%) scale(2)'; });
+    el.addEventListener('mouseleave',()=>{ c.style.transform='translate(-50%,-50%) scale(1)'; });
+  });
+})();
+
+// ── NAVBAR SCROLL ──
+const hdr = document.getElementById('mainHeader');
+if(hdr){
+  window.addEventListener('scroll',()=>{ hdr.classList.toggle('scrolled', window.scrollY > 60); },{passive:true});
+}
+
+// ── HAMBURGER ──
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+if(ham && mob){
+  ham.addEventListener('click',()=>{
+    const open = ham.classList.toggle('active');
+    mob.classList.toggle('active');
+    ham.setAttribute('aria-expanded', String(open));
+  });
+  mob.querySelectorAll('a').forEach(a=>{
+    a.addEventListener('click',()=>{
+      ham.classList.remove('active');
+      mob.classList.remove('active');
+      ham.setAttribute('aria-expanded','false');
+    });
+  });
+  document.addEventListener('click', e=>{
+    if(!hdr.contains(e.target)){
+      ham.classList.remove('active');
+      mob.classList.remove('active');
+      ham.setAttribute('aria-expanded','false');
+    }
+  });
+}
+
+// ── SCROLL REVEAL ──
+const revObs = new IntersectionObserver((entries, obs)=>{
+  entries.forEach(entry=>{
+    if(!entry.isIntersecting) return;
+    entry.target.classList.add('visible');
+    obs.unobserve(entry.target);
+  });
+},{threshold:0.1, rootMargin:'0px 0px -30px 0px'});
+document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+// ── SMOOTH SCROLL for TOC anchors ──
+document.querySelectorAll('.pp-toc a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', function(e){
+    const target = document.querySelector(this.getAttribute('href'));
+    if(target){ e.preventDefault(); window.scrollTo({top: target.getBoundingClientRect().top + window.scrollY - 100, behavior:'smooth'}); }
+  });
+});
+
+// ── FOOTER YEAR ──
+const yr = document.querySelector('.footer-bottom span');
+// already hardcoded 2025
+</script>
 </body>
-
 </html>

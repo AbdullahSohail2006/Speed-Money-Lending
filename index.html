@@ -1,561 +1,471 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Speed Money Lending</title>
-
-  <meta name="description" content="Fast, flexible private capital for real estate investors across the Southeast." />
-  <link rel="shortcut icon"
-    href="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png"
-    type="image/x-icon">
-  <!-- Tailwind CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Speed Money Lending — Private Capital for Real Estate Investors</title>
+  <meta name="description" content="Fast, flexible private capital for real estate investors across the United States. 48-hour approvals, nationwide coverage."/>
+  <link rel="shortcut icon" href="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" type="image/x-icon"/>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-  <!-- Google Font -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Syne:wght@400;600;700;800&family=Figtree:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
 </head>
+<body>
+<div class="page-loader" id="pageLoader">
+  <div class="loader-inner">
+    <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" alt="Logo" class="loader-logo"/>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+    <span class="loader-text">Loading</span>
+  </div>
+</div>
 
-<body class="bg-[#f7f4ef] text-gray-800">
-  <!-- NAVBAR -->
-  <header class="fixed w-full bg-[#f7f4ef]/90 backdrop-blur z-50 border-b border-gray-300">
-    <nav class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-      <div class="flex items-center gap-2">
-        <div class="w-12 flex items-center justify-center vintage font-bold">
-          <a href="index.html">
-          <img
-            src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png"
-            alt="company-logo" />
+<header id="mainHeader">
+  <nav class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" alt="Logo" width="40" height="40"/>
+      <div class="logo-text">
+        <span class="logo-main">Speed Money</span>
+        <span class="logo-sub">Lending</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#process" class="nav-link">Process</a></li>
+      <li><a href="#investments" class="nav-link">Investments</a></li>
+      <li><a href="#stats" class="nav-link">Results</a></li>
+      <li><a href="#faq" class="nav-link">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="tel:+15551234567" class="nav-phone-btn"><span class="phone-pulse"></span>(555) 123-4567</a>
+      <a href="#contact" class="nav-cta-btn">Get Funded</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#investments">Investments</a></li>
+      <li><a href="#stats">Results</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Get Funded</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-section" id="hero">
+  <div class="hero-bg">
+    <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521996/steptodown.com392865_n7sefx.jpg" alt="Real estate" id="heroBgImg"/>
+    <div class="hero-overlay"></div>
+    <div class="hero-grain"></div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-label"><span class="label-dot"></span><span>Private Real Estate Capital</span></div>
+      <h1 class="hero-h1">
+        <span class="line-wrap"><span class="hero-line">Close</span></span>
+        <span class="line-wrap"><span class="hero-line italic-gold">Faster</span></span>
+        <span class="line-wrap"><span class="hero-line">Scale</span></span>
+        <span class="line-wrap"><span class="hero-line">Big.</span></span>
+      </h1>
+      <p class="hero-sub">Speed. Structure. Certainty.<br/>When timing is everything — we deliver.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-hero-primary">Apply Now →</a>
+        <a href="#process" class="btn-hero-ghost">How It Works</a>
+      </div>
+      <div class="hero-stats-row">
+        <div class="h-stat"><span class="h-num">48<em>hr</em></span><span class="h-lbl">Approval</span></div>
+        <div class="h-div"></div>
+        <div class="h-stat"><span class="h-num">50<em>+</em></span><span class="h-lbl">States</span></div>
+        <div class="h-div"></div>
+        <div class="h-stat"><span class="h-num">10<em>yr</em></span><span class="h-lbl">Experience</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-form-card">
+        <div class="form-card-header">
+          <h3>Request Funding</h3>
+          <p>Fast response · No commitment</p>
         </div>
-        <span class="vintage text-xl font-semibold text-[#48a854]">Speed Money Lending</span>
+        <form id="loanForm" novalidate>
+          <div class="fld-group">
+            <input type="text" id="fullName" name="fullName" required placeholder=" " autocomplete="name"/>
+            <label for="fullName">Full Name</label>
+            <span class="fld-err" id="err-fullName"></span>
+          </div>
+          <div class="fld-group">
+            <input type="tel" id="phone" name="phone" required placeholder=" " autocomplete="tel"/>
+            <label for="phone">Phone Number</label>
+            <span class="fld-err" id="err-phone"></span>
+          </div>
+          <div class="fld-group">
+            <input type="email" id="email" name="email" required placeholder=" " autocomplete="email"/>
+            <label for="email">Email Address</label>
+            <span class="fld-err" id="err-email"></span>
+          </div>
+          <button type="submit" id="submitBtn" class="form-submit-btn">
+            <span class="btn-txt">Get Started</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <p class="form-lock">🔒 All submissions are strictly confidential</p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span class="scroll-line"></span><span class="scroll-txt">Scroll</span></div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-strip">
+  <div class="ticker-track">
+    <span>RESIDENTIAL ACQUISITION</span><span class="tdot">◆</span>
+    <span>VALUE-ADD REHABILITATION</span><span class="tdot">◆</span>
+    <span>BUY &amp; HOLD FINANCING</span><span class="tdot">◆</span>
+    <span>FIX &amp; FLIP LOANS</span><span class="tdot">◆</span>
+    <span>BRIDGE FINANCING</span><span class="tdot">◆</span>
+    <span>MULTI-FAMILY</span><span class="tdot">◆</span>
+    <span>48-HOUR DECISIONS</span><span class="tdot">◆</span>
+    <span>NATIONWIDE COVERAGE</span><span class="tdot">◆</span>
+    <span>RESIDENTIAL ACQUISITION</span><span class="tdot">◆</span>
+    <span>VALUE-ADD REHABILITATION</span><span class="tdot">◆</span>
+    <span>BUY &amp; HOLD FINANCING</span><span class="tdot">◆</span>
+    <span>FIX &amp; FLIP LOANS</span><span class="tdot">◆</span>
+    <span>BRIDGE FINANCING</span><span class="tdot">◆</span>
+    <span>MULTI-FAMILY</span><span class="tdot">◆</span>
+    <span>48-HOUR DECISIONS</span><span class="tdot">◆</span>
+    <span>NATIONWIDE COVERAGE</span><span class="tdot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="section-inner">
+    <div class="about-layout">
+      <div class="about-left reveal">
+        <div class="big-label">About</div>
+        <h2 class="section-h2">Built for<br/><em>Investors</em><br/>Who Move Fast.</h2>
+        <p>Speed Money Lending was built for investors who need decisive capital, not bank bureaucracy. We understand tight timelines, value-add projects, and non-traditional scenarios.</p>
+        <p>Our private capital model moves quickly, structures loans creatively, and delivers reliable funding when it matters most.</p>
+        <blockquote class="about-bq">No rigid credit boxes. No unnecessary delays. Just capital that works for you.</blockquote>
+        <a href="#contact" class="btn-green">Start Your Deal →</a>
+      </div>
+      <div class="about-right reveal">
+        <div class="about-img-stack">
+          <img src="https://plus.unsplash.com/premium_photo-1689609950112-d66095626efb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8aG9tZXxlbnwwfHwwfHx8MA%3D%3D" alt="Real estate building" loading="lazy" class="about-img-main"/>
+          <img src="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aG9tZXxlbnwwfHwwfHx8MA%3D%3D" alt="City buildings" loading="lazy" class="about-img-float"/>
+          <div class="about-badge-card"><span class="abnum">$500M+</span><span class="ablbl">Capital Deployed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process-section">
+  <div class="section-inner">
+    <div class="process-header reveal">
+      <div class="big-label light">Process</div>
+      <h2 class="section-h2 white">How We<br/><em>Get It Done.</em></h2>
+    </div>
+    <div class="process-grid">
+      <div class="process-card reveal">
+        <div class="pc-number">01</div>
+        <div class="pc-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+        </div>
+        <h3>Submit Details</h3>
+        <p>Share basic property and project details. No mountains of paperwork upfront.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="pc-number">02</div>
+        <div class="pc-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+        </div>
+        <h3>Fast Review</h3>
+        <p>We underwrite in hours, focusing on asset and execution plan — not rigid credit boxes.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="pc-number">03</div>
+        <div class="pc-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+        </div>
+        <h3>Flexible Terms</h3>
+        <p>Loans structured around your strategy, timeline, and exit plan. Every deal is unique.</p>
+      </div>
+      <div class="process-card reveal">
+        <div class="pc-number">04</div>
+        <div class="pc-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9"/></svg>
+        </div>
+        <h3>Get Funded</h3>
+        <p>Capital delivered on schedule. No delays, no last-minute surprises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="stats-section">
+  <div class="stats-bg-img">
+    <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1600&q=80" alt="City skyline" loading="lazy"/>
+    <div class="stats-overlay"></div>
+  </div>
+  <div class="section-inner">
+    <div class="stats-grid">
+      <div class="stat-item reveal"><span class="stat-num" data-target="500">0</span><span class="stat-suf">M+</span><span class="stat-lbl">Capital Deployed</span></div>
+      <div class="stat-item reveal"><span class="stat-num" data-target="1200">0</span><span class="stat-suf">+</span><span class="stat-lbl">Deals Funded</span></div>
+      <div class="stat-item reveal"><span class="stat-num" data-target="50">0</span><span class="stat-suf"></span><span class="stat-lbl">States Covered</span></div>
+      <div class="stat-item reveal"><span class="stat-num" data-target="48">0</span><span class="stat-suf">hr</span><span class="stat-lbl">Avg Approval</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INVESTMENTS CAROUSEL ═══ -->
+<section id="investments" class="investments-section">
+  <div class="section-inner">
+    <div class="inv-header reveal">
+      <div class="big-label">Investments</div>
+      <div class="inv-hrow">
+        <h2 class="section-h2">What We<br/><em>Finance.</em></h2>
+        <div class="inv-arrows">
+          <button class="inv-arr" id="invPrev" aria-label="Prev">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+          </button>
+          <button class="inv-arr" id="invNext" aria-label="Next">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="inv-viewport">
+      <div class="inv-track" id="invTrack">
+        <!-- 6 original cards + 6 clones appended by JS for infinite loop -->
+        <div class="inv-card"><img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766524316/photo-1560518883-ce09059eeffa_lnsijv.jpg" alt="Residential" loading="lazy"/><div class="inv-body"><span class="inv-n">01</span><h3>Residential Acquisition</h3><p>Single-family and multi-unit residential properties across all markets.</p></div></div>
+        <div class="inv-card"><img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766524319/photo-1582407947304-fd86f028f716_xr9lsv.jpg" alt="Rehab" loading="lazy"/><div class="inv-body"><span class="inv-n">02</span><h3>Value-Add Rehabilitation</h3><p>Fix and flip deals with renovation budgets built into the loan structure.</p></div></div>
+        <div class="inv-card"><img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766524348/photo-1600585154340-be6161a56a0c_jinwcb.jpg" alt="Buy Hold" loading="lazy"/><div class="inv-body"><span class="inv-n">03</span><h3>Buy &amp; Hold Assets</h3><p>Long-term rental portfolio financing with flexible hold period terms.</p></div></div>
+        <div class="inv-card"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=700&q=80" alt="Multi-Family" loading="lazy"/><div class="inv-body"><span class="inv-n">04</span><h3>Multi-Family</h3><p>Duplexes, triplexes, and small apartment buildings with strong rental potential.</p></div></div>
+        <div class="inv-card"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Commercial" loading="lazy"/><div class="inv-body"><span class="inv-n">05</span><h3>Light Commercial</h3><p>Office, retail, and mixed-use investments with value-add opportunity.</p></div></div>
+        <div class="inv-card"><img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?auto=format&fit=crop&w=700&q=80" alt="Bridge" loading="lazy"/><div class="inv-body"><span class="inv-n">06</span><h3>Bridge Financing</h3><p>Short-term capital to bridge the gap between purchase and long-term financing.</p></div></div>
+      </div>
+    </div>
+
+    <div class="inv-dots" id="invDots"></div>
+  </div>
+</section>
+
+<!-- IMAGE MARQUEE -->
+<div class="img-marquee-section">
+  <div class="img-marquee-track">
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+    <div class="im-item"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=500&q=70" alt="Property" loading="lazy"/></div>
+  </div>
+</div>
+
+<!-- BENTO BENEFITS -->
+<section id="benefits" class="bento-section">
+  <div class="section-inner">
+    <div class="bento-header reveal">
+      <div class="big-label">Why Us</div>
+      <h2 class="section-h2">The Speed<br/><em>Advantage.</em></h2>
+    </div>
+    <div class="bento-grid">
+      <div class="bento-card bento-large reveal">
+        <div class="bento-icon-big">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/></svg>
+        </div>
+        <h3 style="color: #fff;">Speed When<br/>Timing Matters</h3>
+        <p>Real estate rewards decisiveness. Our streamlined underwriting lets you move fast, secure opportunities, and close with confidence before competitors even respond.</p>
+        <span class="bento-pill">48hr Approvals</span>
+      </div>
+      <div class="bento-card bento-tall reveal">
+        <div class="bento-bignum">100%</div>
+        <h3>Private Capital</h3>
+        <p>No institutional delays. We make decisions ourselves — fast, flexible, on your terms.</p>
+      </div>
+      <div class="bento-card bento-wide reveal">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="bento-icon-mid"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"/></svg>
+        <h3>All 50 States</h3>
+        <p>Sun Belt to Northeast. We fund across every state in the nation.</p>
+      </div>
+      <div class="bento-card bento-sm reveal">
+        <div class="bento-bignum sm">10+</div>
+        <h3>Years Lending</h3>
+        <p>1,200+ funded deals. Proven track record.</p>
+      </div>
+      <div class="bento-card bento-sm reveal">
+        <div class="bento-bignum sm">$0</div>
+        <h3>Hidden Fees</h3>
+        <p>Clear terms. No surprises at closing. Ever.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-inner">
+    <div class="testi-top reveal">
+      <div class="big-label light">Testimonials</div>
+      <div class="testi-top-row">
+        <h2 class="section-h2 white">Investors<br/><em>Trust Us.</em></h2>
+        <div class="testi-arrows">
+          <button class="testi-arr" id="testiPrev">←</button>
+          <button class="testi-arr" id="testiNext">→</button>
+        </div>
+      </div>
+    </div>
+    <div class="testi-carousel-wrap">
+      <div class="testi-carousel" id="testiCarousel">
+        <div class="testi-slide">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"Speed Money Lending approved and funded my deal faster than any lender I've ever worked with. Terms were fair, funds were on time. I don't look anywhere else now."</blockquote>
+          <div class="testi-author"><div class="testi-av">BT</div><div><strong>Brian Thompson</strong><span>Fix &amp; Flip Investor · Texas</span></div></div>
+        </div>
+        <div class="testi-slide">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"They understood rehab timelines and value-add deals like no one else. Loan structured around my strategy — not a checklist. That flexibility was a game changer."</blockquote>
+          <div class="testi-author"><div class="testi-av">MC</div><div><strong>Melissa Carter</strong><span>Residential Investor · Florida</span></div></div>
+        </div>
+        <div class="testi-slide">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"Used them on 6 acquisitions. Every single time: fast approval, clear communication, no drama. They're my first call on every deal, without exception."</blockquote>
+          <div class="testi-author"><div class="testi-av">JR</div><div><strong>Jonathan Reed</strong><span>Rental Portfolio Owner · Southeast</span></div></div>
+        </div>
+        <div class="testi-slide">
+          <div class="testi-stars">★★★★★</div>
+          <blockquote>"First-time investor here. I was nervous, but their team walked me through everything clearly. Closed on schedule. Will 100% be back for my next property."</blockquote>
+          <div class="testi-author"><div class="testi-av">DP</div><div><strong>Diana Park</strong><span>New Investor · California</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-dots-row" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="faq-section">
+  <div class="section-inner">
+    <div class="faq-layout">
+      <div class="faq-left reveal">
+        <div class="big-label">FAQ</div>
+        <h2 class="section-h2">Got<br/><em>Questions?</em></h2>
+        <p>Everything you need to know about Speed Money Lending. Can't find your answer? Call us directly.</p>
+        <a href="tel:+15551234567" class="btn-green">Call Now →</a>
+      </div>
+      <div class="faq-right reveal">
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">What types of properties do you fund?<span class="faq-icon">+</span></button><div class="faq-a"><p>We fund single-family residences, multi-family properties, fix-and-flip projects, buy-and-hold rentals, and light commercial investments. Non-traditional deals welcome.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">How fast can I get approved?<span class="faq-icon">+</span></button><div class="faq-a"><p>Typical turnaround is 24–48 hours from submission. We focus on the asset and strategy — not bureaucratic paperwork.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">Is there a minimum credit score?<span class="faq-icon">+</span></button><div class="faq-a"><p>As private lenders, we focus on property value, investment strategy, and deal quality — not rigid credit boxes. Credit history is considered, not the deciding factor.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">What states do you operate in?<span class="faq-icon">+</span></button><div class="faq-a"><p>We serve real estate investors across all 50 states. From Florida to California, Texas to New York — we're there.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">Are you a direct lender?<span class="faq-icon">+</span></button><div class="faq-a"><p>Yes. 100% private capital — all lending decisions are made in-house. No intermediaries, no third-party approvals, no delays.</p></div></div>
+        <div class="faq-item"><button class="faq-q" aria-expanded="false">What loan amounts do you offer?<span class="faq-icon">+</span></button><div class="faq-a"><p>Loan amounts vary by deal type and property value. Contact us with your project details for a personalized response.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="contact-bg">
+    <img src="https://images.unsplash.com/photo-1560520031-9b5e56389e30?auto=format&fit=crop&w=1600&q=70" alt="Modern building" loading="lazy"/>
+    <div class="contact-overlay"></div>
+  </div>
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-left reveal">
+        <div class="big-label light">Contact</div>
+        <h2 class="section-h2 white">Start Your<br/><em>Deal Today.</em></h2>
+        <p>Provide a brief overview of your project. We respond within 24 hours.</p>
+        <div class="ci-list">
+          <a href="tel:+15551234567" class="ci-item"><div class="ci-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg></div><span>(555) 123-4567</span></a>
+          <a href="https://mail.google.com/mail/?view=cm&to=contact@speedmoneylending.com" target="_blank" class="ci-item"><div class="ci-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg></div><span>contact@speedmoneylending.com</span></a>
+          <div class="ci-item"><div class="ci-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div><span>Response within 24 hours</span></div>
+        </div>
+      </div>
+      <div class="contact-right reveal">
+        <form id="inquiryForm" class="inquiry-card" novalidate>
+          <h3>Send an Inquiry</h3>
+          <div class="fld-group">
+            <input type="text" id="inq-fullName" name="fullName" required placeholder=" " autocomplete="name"/>
+            <label for="inq-fullName">Full Name</label>
+          </div>
+          <div class="fld-group">
+            <input type="email" id="inq-email" name="email" required placeholder=" " autocomplete="email"/>
+            <label for="inq-email">Email Address</label>
+          </div>
+          <div class="fld-group">
+            <textarea id="inq-message" name="message" rows="4" required placeholder=" "></textarea>
+            <label for="inq-message">Project Overview</label>
+          </div>
+          <button type="submit" class="form-submit-btn">
+            <span class="btn-txt">Submit Inquiry</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <p class="form-lock">🔒 Confidential · No commitment required</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="footer-logo-link">
+          <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png" alt="Speed Money Lending" width="44" loading="lazy"/>
+          <span>Speed Money Lending</span>
         </a>
+        <p>Fast, flexible private capital for real estate investors across all 50 states.</p>
+        <!-- <div class="footer-social">
+          <a href="#" aria-label="LinkedIn" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+          <a href="#" aria-label="Facebook" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" aria-label="Instagram" class="fsoc"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a>
+        </div> -->
       </div>
-
-      <ul class="hidden md:flex gap-8 text-sm uppercase tracking-widest vintage-nav items-center">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#how-we-work" class="nav-link">How We Work</a></li>
-        <li><a href="#benefits" class="nav-link">Our Benefits</a></li>
-        <li><a href="#why-choose-us" class="nav-link">Why Us</a></li>
-        <li>
-          <a href="tel:+15551234567" class="flex items-center gap-2 vintage-phone hover:text-[#b59b6e] transition">
-            <!-- Vintage Rotary Phone SVG -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 stroke-current" viewBox="0 0 64 64" fill="none"
-              stroke-width="2">
-              <!-- Handset -->
-              <path
-                d="M44 4c4 0 8 4 8 8l0.5 8c0 4-4 8-8 8s-8-4-8-8V12c0-4 4-8 8-8zM20 4c4 0 8 4 8 8v8c0 4-4 8-8 8s-8-4-8-8L12 12c0-4 4-8 8-8z" />
-              <!-- Rotary Dial -->
-              <circle cx="32" cy="44" r="16" />
-              <circle cx="32" cy="44" r="4" fill="currentColor" />
-              <path
-                d="M32 28v-6M42 32h6M32 54v6M22 32h-6M41.3 22.7l4.2-4.2M46.8 41.3l4.2 4.2M22.7 41.3l-4.2 4.2M17.2 22.7l-4.2-4.2" />
-            </svg>
-
-            <!-- Phone Number Text -->
-            <span class="font-serif text-sm tracking-widest">
-              (555) 123‑4567
-            </span>
-          </a>
-        </li>
-      </ul>
-
-      <!-- Hamburger Menu -->
-      <div class="md:hidden hamburger" id="hamburger">
-        <span></span>
-        <span></span>
-        <span></span>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#investments">Investments</a></li>
+          <li><a href="#stats">Results</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
       </div>
-    </nav>
-
-    <!-- Mobile Menu -->
-    <div class="mobile-menu" id="mobileMenu">
-      <ul>
-        <li><a href="#about" class="hover:text-[#b59b6e]">About</a></li>
-        <li><a href="#how-we-work" class="hover:text-[#b59b6e]">How We Work</a></li>
-        <li><a href="#benefits" class="hover:text-[#b59b6e]">Our Benefits</a></li>
-        <li><a href="#why-choose-us" class="hover:text-[#b59b6e]">Why US</a></li>
-        <li>
-          <a href="tel:+15551234567" class="flex items-center gap-2 mt-2 vintage-phone hover:text-[#b59b6e] transition">
-            <!-- Vintage Rotary Phone SVG -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 stroke-current" viewBox="0 0 64 64" fill="none"
-              stroke-width="2">
-              <!-- Handset -->
-              <path
-                d="M44 4c4 0 8 4 8 8l0.5 8c0 4-4 8-8 8s-8-4-8-8V12c0-4 4-8 8-8zM20 4c4 0 8 4 8 8v8c0 4-4 8-8 8s-8-4-8-8L12 12c0-4 4-8 8-8z" />
-              <!-- Rotary Dial -->
-              <circle cx="32" cy="44" r="16" />
-              <circle cx="32" cy="44" r="4" fill="currentColor" />
-              <path
-                d="M32 28v-6M42 32h6M32 54v6M22 32h-6M41.3 22.7l4.2-4.2M46.8 41.3l4.2 4.2M22.7 41.3l-4.2 4.2M17.2 22.7l-4.2-4.2" />
-            </svg>
-
-            <!-- Phone Number Text -->
-            <span class="font-serif text-sm tracking-widest">
-              (555) 123‑4567
-            </span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <section class="hero-section relative min-h-screen flex items-center py-12"> 
-    <img
-      src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521996/steptodown.com392865_n7sefx.jpg"
-      alt=" hero-image" class="absolute inset-0 w-full h-full object-cover" />
-    <div class="absolute inset-0 bg-black/60"></div>
-    <div class="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 text-white items-center">
-      <div class="text-center md:text-left">
-        <h1 class="vintage text-3xl md:text-4xl font-bold">Close Faster. Rehab Smarter. Scale Confidently</h1>
-        <p class="mt-4 text-base md:text-lg text-gray-200">Private real estate funding designed for speed, flexibility, &amp; certainty.</p>
-      </div>
-
-      <!-- FORM -->
-  <form id="loanForm" class="glass-card text-gray-900 p-6 sm:p-8 max-w-md w-full mx-auto md:mx-0" aria-label="Funding Request Form">
-  <h2 class="vintage text-2xl mb-6">Request Funding</h2>
-
-  <label class="sr-only">Full Name</label>
-  <input required id="fullName" name="fullName" type="text" placeholder="Full Name" class="vintage-input w-full py-3 mb-4 focus:outline-none" />
-
-  <label class="sr-only">Phone Number</label>
-  <input required id="phone" name="phone" type="tel" placeholder="USA Phone (XXX) XXX-XXXX" class="vintage-input w-full py-3 mb-4 focus:outline-none" />
-
-  <label class="sr-only">Email</label>
-  <input required id="email" name="email" type="email" placeholder="Email Address" class="vintage-input w-full py-3 mb-4 focus:outline-none" />
-
-  <button type="submit" id="submitBtn" class="mt-8 w-full border border-gray-800 py-3 uppercase tracking-widest hover:bg-gray-800 hover:text-white transition">
-    Submit
-  </button>
-</form>
-
-    </div>
-  </section>
-
-  <!-- ABOUT US -->
-  <section id="about" class="py-28 bg-[#f7f4ef] border-t border-gray-300">
-    <div class="max-w-4xl mx-auto px-6 text-center">
-
-      <!-- Heading -->
-      <h2 class="vintage text-3xl mb-4">About Speed Money Lending</h2>
-      <p class="text-gray-700 max-w-2xl mx-auto mb-4 leading-relaxed">
-        A private capital firm built on clarity, discipline, and trust.
-      </p>
-
-      <!-- Divider -->
-      <div class="flex justify-center mb-14">
-        <svg class="w-44 h-6 text-[#b59b6e]" fill="none" stroke="currentColor" stroke-width="5" viewBox="0 0 220 20">
-          <path d="M10 10h70m20 0h70m20 0h20" stroke-linecap="round" />
-        </svg>
-      </div>
-
-      <!-- Description -->
-      <div class="space-y-8 text-gray-700 leading-relaxed max-w-3xl mx-auto text-left md:text-center">
-
-        <p>
-         Speed Money Lending was built for investors who need decisive capital, not bank bureaucracy. We understand the realities of real estate investing; tight timelines, value added projects, and non-traditional scenarios.
-        </p>
-
-        <p>
-          Our private capital model allows us to move quickly, structure loans creatively, and deliver reliable funding when it matters most.
-        </p>
-
-        <p class="vintage text-lg text-gray-800 text-center mt-10">
-          Speed. Structure. Trust.
-        </p>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- How WE Work -->
-  <section id="how-we-work" class="py-28 bg-[#f7f4ef] border-t border-gray-300">
-    <div class="max-w-6xl mx-auto px-6">
-
-      <!-- Heading -->
-      <div class="text-center mb-16">
-        <h2 class="vintage text-3xl mb-4">How We Work</h2>
-        <p class="text-gray-700 max-w-xl mx-auto mb-10 leading-relaxed">
-         A simple, Investor First lending process.
-        </p>
-
-        <div class="flex justify-center">
-          <svg class="w-44 h-6 text-[#b59b6e]" fill="none" stroke="currentColor" stroke-width="1.5"
-            viewBox="0 0 220 20">
-            <path d="M10 10h70m20 0h70m20 0h20" stroke-linecap="round" />
-          </svg>
-        </div>
-      </div>
-
-      <!-- Content -->
-      <div class="grid md:grid-cols-2 gap-16 items-center">
-
-        <!-- Text -->
-        <div class="space-y-14 text-gray-700">
-
-          <div>
-            <span class="vintage text-2xl text-[#b59b6e]">I. Submit Your Details</span>
-            <p class="mt-3 leading-relaxed">
-              Share basic property and project details. No unnecessary paperwork upfront.
-            </p>
-          </div>
-
-          <div>
-            <span class="vintage text-2xl text-[#b59b6e]">II. Fast Review & Approval</span>
-            <p class="mt-3 leading-relaxed">
-             We underwrite deals quickly, focusing on the asset and execution plan; not rigid credit boxes.
-            </p>
-          </div>
-
-          <div>
-            <span class="vintage text-2xl text-[#b59b6e]">III. Flexible Loan Terms</span>
-            <p class="mt-3 leading-relaxed">
-             We structure loans to match your strategy, timeline, and exit plan.
-            </p>
-          </div>
-
-           <div>
-            <span class="vintage text-2xl text-[#b59b6e]">IV. Fund With Confidence</span>
-            <p class="mt-3 leading-relaxed">
-             Reliable capital delivered on schedule so you can acquire, renovate, and execute without delays.
-            </p>
-          </div>
-
-        </div>
-
-        <!-- Image -->
-        <figure class="text-center">
-          <div class="p-3 border border-gray-400 bg-[#faf7f2]">
-            <img src="https://images.unsplash.com/photo-1501183638710-841dd1904471" alt="Archival financial building"
-              class="grayscale opacity-90" />
-          </div>
-          <figcaption class="mt-4 text-xs tracking-widest uppercase text-gray-600">
-            Private Capital Process
-          </figcaption>
-        </figure>
-
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <ul>
+          <li><a href="tel:+15551234567">(555) 123-4567</a></li>
+          <li><a href="https://mail.google.com/mail/?view=cm&to=contact@speedmoneylending.com" target="_blank">contact@speedmoneylending.com</a></li>
+          <li><a href="#contact">Submit Inquiry</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+        </ul>
       </div>
     </div>
-  </section>
-
-
-  <!-- WHY CHOOSE US -->
-  <section id="why-choose-us" class="py-24 bg-[#f2ede2] border-t border-gray-300">
-    <div class="max-w-5xl mx-auto px-6">
-
-      <!-- Heading -->
-      <div class="text-center mb-16">
-        <h2 class="vintage text-3xl mb-4">Why Choose Speed Money Lending</h2>
-        <div class="h-px w-32 bg-gray-400 mx-auto mb-6"></div>
-        <p class="text-gray-700 leading-relaxed max-w-2xl mx-auto">
-          We believe private lending should be clear, dependable, and built on trust.
-          Here’s what sets us apart.
-        </p>
-      </div>
-
-      <div class="grid md:grid-cols-2 gap-12 items-start">
-
-        <!-- Left: Reasons -->
-        <div class="space-y-16">
-
-          <!-- Reason 1 -->
-          <div class="flex flex-col md:flex-row gap-6">
-            <div class="vintage text-4xl text-[#b59b6e] md:w-16">I.</div>
-            <div>
-              <h3 class="vintage text-2xl mb-2">Speed When Timing Matters</h3>
-              <p class="text-gray-700 leading-relaxed max-w-2xl">
-                Real estate rewards decisiveness. Our streamlined underwriting process
-                allows investors to move quickly, secure opportunities, and close with confidence.
-              </p>
-            </div>
-          </div>
-
-          <!-- Reason 2 -->
-          <div class="flex flex-col md:flex-row gap-6">
-            <div class="vintage text-4xl text-[#b59b6e] md:w-16">II.</div>
-            <div>
-              <h3 class="vintage text-2xl mb-2">Clarity & Transparency</h3>
-              <p class="text-gray-700 leading-relaxed max-w-2xl">
-                No hidden terms. No surprises. We believe strong partnerships are built
-                on clear communication and straightforward lending structures.
-              </p>
-            </div>
-          </div>
-
-          <!-- Reason 3 -->
-          <div class="flex flex-col md:flex-row gap-6">
-            <div class="vintage text-4xl text-[#b59b6e] md:w-16">III.</div>
-            <div>
-              <h3 class="vintage text-2xl mb-2">A Partner, Not Just a Lender</h3>
-              <p class="text-gray-700 leading-relaxed max-w-2xl">
-                We look beyond paperwork and focus on the asset, the strategy, and the investor.
-                Our goal is long-term relationships—not one-off transactions.
-              </p>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Right: Service area map -->
-        <figure class="text-center">
-          <div class="p-3 border border-gray-400 bg-[#b59b6e] rounded">
-            <img
-              src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766439144/map_USZIP_jll3xk.png"
-              alt="Service Area Map"/>
-          </div>
-          <figcaption class="mt-4 text-sm text-gray-600 max-w-md mx-auto">
-            Our primary service area covers the Entire United States. We focus on fast, local funding
-            for acquisitions, rehabs, and buy-&-hold projects across the region — reach out to confirm
-            your property's eligibility.
-          </figcaption>
-        </figure>
-
-      </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Speed Money Lending. All rights reserved.</span>
+      <span>Private Capital · Real Estate Lending · All 50 States</span>
     </div>
-  </section>
-
-  <!-- IMAGE SHOWCASE -->
-  <section class="py-24 bg-[#f7f4ef] border-t border-gray-300">
-    <div class="max-w-7xl mx-auto px-6">
-
-      <!-- Section Title -->
-      <div class="text-center mb-16">
-        <h2 class="vintage text-3xl mb-4">Investments We Support</h2>
-        <div class="h-px w-32 bg-gray-400 mx-auto"></div>
-      </div>
-
-      <!-- Images -->
-      <div class="grid md:grid-cols-3 gap-12">
-
-        <!-- Image 1 -->
-        <figure class="group text-center">
-          <div class="p-3 border border-gray-400 bg-[#faf7f2]">
-            <img
-              src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766524316/photo-1560518883-ce09059eeffa_lnsijv.jpg"
-              class="grayscale group-hover:grayscale-0 transition duration-700" alt="Residential Property" />
-          </div>
-          <figcaption class="mt-4 text-sm tracking-widest uppercase text-gray-600">
-            Residential Acquisition
-          </figcaption>
-        </figure>
-
-        <!-- Image 2 -->
-        <figure class="group text-center">
-          <div class="p-3 border border-gray-400 bg-[#faf7f2]">
-            <img
-              src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766524319/photo-1582407947304-fd86f028f716_xr9lsv.jpg"
-              class="grayscale group-hover:grayscale-0 transition duration-700" alt="Rehab Project" />
-          </div>
-          <figcaption class="mt-4 text-sm tracking-widest uppercase text-gray-600">
-            Value-Add Rehabilitation
-          </figcaption>
-        </figure>
-
-        <!-- Image 3 -->
-        <figure class="group text-center">
-          <div class="p-3 border border-gray-400 bg-[#faf7f2]">
-            <img
-              src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766524348/photo-1600585154340-be6161a56a0c_jinwcb.jpg"
-              class="grayscale group-hover:grayscale-0 transition duration-700" alt="Buy & Hold Property" />
-          </div>
-          <figcaption class="mt-4 text-sm tracking-widest uppercase text-gray-600">
-            Buy & Hold Assets
-          </figcaption>
-        </figure>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- Our Benefits -->
-  <section id="benefits" class="py-20 bg-[#f7f4ef] border-t border-gray-300">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      <h2 class="vintage text-3xl mb-12">Our Benefits</h2>
-
-      <div class="space-y-16 text-gray-800">
-        <!-- Benefit 1 -->
-        <div class="relative">
-          <h3 class="vintage text-2xl font-semibold mb-2 hover:text-[#b59b6e]">Fast Approvals</h3>
-          <div class="h-1 w-24 bg-[#b59b6e] mx-auto mb-4"></div>
-          <p class="text-gray-700 leading-relaxed max-w-xl mx-auto">
-            Speed is everything in real estate. We provide quick decisions so you never miss an opportunity, keeping the
-            process simple and stress-free.
-          </p>
-        </div>
-
-        <!-- Benefit 2 -->
-        <div class="relative">
-          <h3 class="vintage text-2xl font-semibold mb-2 hover:text-[#b59b6e]">Flexible Terms</h3>
-          <div class="h-1 w-24 bg-[#b59b6e] mx-auto mb-4"></div>
-          <p class="text-gray-700 leading-relaxed max-w-xl mx-auto">
-            Every project is unique. Our terms adapt to your needs, ensuring a tailored approach without hidden
-            surprises.
-          </p>
-        </div>
-
-        <!-- Benefit 3 -->
-        <div class="relative">
-          <h3 class="vintage text-2xl font-semibold mb-2 hover:text-[#b59b6e]">Trusted Support</h3>
-          <div class="h-1 w-24 bg-[#b59b6e] mx-auto mb-4"></div>
-          <p class="text-gray-700 leading-relaxed max-w-xl mx-auto">
-            We guide you through every step with transparency and reliability, acting as a true partner in your
-            investment journey.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="py-28 max-w-5xl mx-auto px-6 text-center border-t border-gray-300 relative bg-[#f7f4ef]">
-
-    <div class="relative space-y-16">
-
-      <!-- Testimonial 1 -->
-      <div class="testimonial">
-        <blockquote class="vintage text-2xl italic text-gray-800">
-          “Speed Money Lending approved and funded my deal faster than any lender I’ve worked with. The process was straightforward, the terms were fair, and the funds were delivered exactly when promised.”
-        </blockquote>
-        <p class="mt-2 text-gray-600 uppercase tracking-widest text-sm">— Brian Thompson</p>
-        <p class="mt-1 text-gray-600 uppercase tracking-widest text-sm">Fix & Flip Investor</p>
-        <div class="mt-6 flex justify-center">
-          <svg class="w-32 h-4 text-[#b59b6e]" fill="none" stroke="currentColor" stroke-width="1.5"
-            viewBox="0 0 120 10">
-            <path d="M0 5h40m20 0h40m20 0h20" stroke-linecap="round" />
-          </svg>
-        </div>
-      </div>
-
-      <!-- Testimonial 2 -->
-      <div class="testimonial">
-        <blockquote class="vintage text-2xl italic text-gray-800">
-          “What stood out was how well they understood rehab timelines and value-add deals. Speed Money Lending structured the loan around my strategy, not a rigid checklist. That flexibility made a big difference.”
-        </blockquote>
-        <p class="mt-2 text-gray-600 uppercase tracking-widest text-sm">—Melissa Carter</p>
-        <p class="mt-1 text-gray-600 uppercase tracking-widest text-sm">Residential Real Estate Investor</p>
-        <div class="mt-6 flex justify-center">
-          <svg class="w-32 h-4 text-[#b59b6e]" fill="none" stroke="currentColor" stroke-width="1.5"
-            viewBox="0 0 120 10">
-            <path d="M0 5h40m20 0h40m20 0h20" stroke-linecap="round" />
-          </svg>
-        </div>
-      </div>
-
-      <!-- Testimonial 3 -->
-      <div class="testimonial">
-        <blockquote class="vintage text-2xl italic text-gray-800">
-          “I’ve used Speed Money Lending on multiple acquisitions, and they’ve been consistent every time. Fast approvals, clear communication, and reliable funding make them a lender I trust.”
-        </blockquote>
-        <p class="mt-2 text-gray-600 uppercase tracking-widest text-sm">— Jonathan Reed</p>
-        <p class="mt-1 text-gray-600 uppercase tracking-widest text-sm">Southeast Rental Property Owner</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- FORMAL INQUIRY SECTION -->
-  <section id="contact" class="py-28 bg-[#f7f4ef] border-t border-gray-300">
-    <div class="max-w-4xl mx-auto px-6 relative">
-
-      <!-- Watermark -->
-      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <span class="vintage text-7xl tracking-widest opacity-[0.03]">
-          INQUIRY
-        </span>
-      </div>
-
-      <div class="relative">
-        <!-- Heading -->
-        <div class="text-center mb-16">
-          <h2 class="vintage text-3xl mb-4">Start Your Deal</h2>
-          <div class="h-px w-32 bg-gray-400 mx-auto mb-6"></div>
-          <p class="text-gray-700 leading-relaxed max-w-2xl mx-auto">
-            Provide a brief overview of your project. A member of our team will
-            review your inquiry and respond promptly.
-          </p>
-        </div>
-
-        <!-- Form -->
-        <form id="inquiryForm" class="space-y-12 max-w-2xl mx-auto">
-
-  <!-- Name -->
-  <div>
-    <label for="fullName" class="block text-sm uppercase tracking-widest text-gray-600 mb-2">
-      Full Name
-    </label>
-    <input type="text" id="fullName" name="fullName"
-      class="w-full bg-transparent border-b border-gray-500 py-2 focus:outline-none focus:border-gray-800 transition" />
   </div>
+</footer>
 
-  <!-- Email -->
-  <div>
-    <label for="email" class="block text-sm uppercase tracking-widest text-gray-600 mb-2">
-      Email Address
-    </label>
-    <input type="email" id="email" name="email"
-      class="w-full bg-transparent border-b border-gray-500 py-2 focus:outline-none focus:border-gray-800 transition" />
-  </div>
-
-  <!-- Project Overview / Message -->
-  <div>
-    <label for="message" class="block text-sm uppercase tracking-widest text-gray-600 mb-2">
-      Project Overview
-    </label>
-    <textarea id="message" name="message" rows="3"
-      class="w-full bg-transparent border-b border-gray-500 py-2 resize-none focus:outline-none focus:border-gray-800 transition"></textarea>
-  </div>
-
-  <!-- Button -->
-  <div class="text-center pt-8">
-    <button type="submit"
-      class="border border-gray-800 px-10 py-3 uppercase tracking-widest hover:bg-gray-800 hover:text-white transition">
-      Submit Inquiry
-    </button>
-  </div>
-
-</form>
-
-      </div>
-      <!-- Footer Note -->
-      <p class="mt-10 text-xs text-gray-600 tracking-widest text-center uppercase">
-        All submissions are treated as confidential
-      </p>
-    </div>
-  </section>
-
-
-  <!-- FOOTER -->
-  <footer class="bg-[#e1dacf] border-t border-gray-300 py-8">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between text-gray-800">
-
-      <!-- Logo & Description -->
-      <div class="flex items-center gap-4 mb-4 md:mb-0">
-        <a href="index.html">
-        <img src="https://res.cloudinary.com/de7y9vclv/image/upload/v1766521760/Speed_money_lending_1_iufjid_he2meg.png"
-          alt="company-logo" class="w-12">
-        <div>
-          <span class="vintage font-semibold text-lg text-[#48a854]">Speed Money Lending</span>
-          </a>
-          <p class="text-gray-700 text-sm">Fast, flexible private capital for real estate investors.</p>
-        </div>
-      </div>
-
-      <!-- Copyright & Privacy -->
-      <div class="text-gray-600 text-sm">
-        &copy; 2025 <a href="index.html"><span style="color: #205027;">Speed Money Lending</span>.</a>
-        <a href="privacy-policy.html" class="hover:underline ml-2">Privacy Policy</a>
-      </div>
-    </div>
-  </footer>
-
-
-</body>
 <script src="script.js"></script>
-
+</body>
 </html>
